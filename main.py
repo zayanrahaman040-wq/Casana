@@ -3,7 +3,7 @@ from discord.ext import commands
 from discord import app_commands
 import os
 
-CODICE_SERVER = "1jnhu8ba"
+CODICE_SERVER = "sc1i0prx"
 
 # IL TUO ID UTENTE - A TE ARRIVANO I DM DELLO STAFF
 STAFF_USER_ID = 1543324063987015765
@@ -22,7 +22,6 @@ class StatusView(discord.ui.View):
 
     @discord.ui.button(label="Codice?", style=discord.ButtonStyle.success, custom_id="btn_codice_emilia")
     async def codice(self, interaction: discord.Interaction, button: discord.ui.Button):
-        # Manda il codice SOLO IN DM a chi ha premuto, NON nel canale
         try:
             await interaction.user.send(
                 f"🔑 **Ecco il tuo codice Emilia RP:**\n`{CODICE_SERVER}`"
@@ -39,7 +38,6 @@ class StatusView(discord.ui.View):
 
     @discord.ui.button(label="Richiedi Staff", style=discord.ButtonStyle.danger, custom_id="btn_staff_emilia")
     async def staff(self, interaction: discord.Interaction, button: discord.ui.Button):
-        # Manda DM SOLO A TE, NIENTE nel canale
         try:
             owner = await bot.fetch_user(STAFF_USER_ID)
             await owner.send(
@@ -60,10 +58,14 @@ class StatusView(discord.ui.View):
                 ephemeral=True
             )
 
+async def setup_hook():
+    bot.add_view(StatusView())
+
+bot.setup_hook = setup_hook
+
 @bot.event
 async def on_ready():
     print(f"Online come {bot.user}")
-    bot.add_view(StatusView())
     try:
         await bot.tree.sync()
         print("Slash commands sincronizzati")
