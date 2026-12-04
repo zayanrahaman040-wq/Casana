@@ -6,8 +6,10 @@ import os
 CODICE_SERVER = "1jnhu8ba"
 STAFF_ROLE_ID = 1543324063987015765
 
-GIF_ON = "https://cdn.discordapp.com/attachments/1578022478637301800/1578187084051779787/SERVERONLINE-ezgif.com-video-to-gif-converter_1.gif?ex=6b1348c2&is=6b11f742&hm=b59a03841dbbd5e71cd5fb15c9db494d15cfeabc72a233d109d86a9a9066cebc&"
-GIF_OFF = "https://cdn.discordapp.com/attachments/1360621904402055299/1517513449872298004/ezgif.com-optimize.gif?ex=6b12b888&is=6b116708&hm=767331839362bcaa7fd6ef03befce58d799ced5154c4ffd742737ab2f4bb22fa&"
+# METTI QUI I LINK DIRETTI .gif - NON Google Photos!
+# Devono finire con .gif
+GIF_ONLINE = "https://cdn.discordapp.com/attachments/1577795621241233521/1578330285223714846/3dgifmaker36952.gif"
+GIF_OFFLINE = "https://cdn.discordapp.com/attachments/1577795621241233521/1578330268249362543/3dgifmaker04266.gif"
 
 TOKEN = os.getenv("DISCORD_TOKEN")
 
@@ -56,7 +58,7 @@ async def status(interaction: discord.Interaction, status: app_commands.Choice[s
             description="Il server è ora online!\n\nSe non sai come collegarti, utilizza il ticket per avere un'assistenza immediata oppure clicca entra nel server.\n\nBuon divertimento e buon Roleplay!",
             color=discord.Color.green()
         )
-        embed.set_image(url=GIF_ON)
+        embed.set_image(url=GIF_ONLINE)
         await interaction.response.send_message(embed=embed, view=StatusView())
 
     elif status.value == "off":
@@ -65,7 +67,7 @@ async def status(interaction: discord.Interaction, status: app_commands.Choice[s
             description="Il server è ora offline.\n\nGrazie a tutti per aver giocato con noi!\nCi vediamo alla prossima sessione.\n\nBuona serata e buon Roleplay!",
             color=discord.Color.red()
         )
-        embed.set_image(url=GIF_OFF)
+        embed.set_image(url=GIF_OFFLINE)
         await interaction.response.send_message(embed=embed)
 
 bot.run(TOKEN)
