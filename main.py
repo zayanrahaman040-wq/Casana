@@ -4,10 +4,10 @@ from discord import app_commands
 import os
 
 CODICE_SERVER = "1jnhu8ba"
-STAFF_ROLE_ID = 1543324063987015765
 
-# METTI QUI I LINK DIRETTI .gif - NON Google Photos!
-# Devono finire con .gif
+# QUESTO ORA E' IL TUO ID UTENTE, NON IL RUOLO!
+STAFF_USER_ID = 1543324063987015765
+
 GIF_ONLINE = "https://cdn.discordapp.com/attachments/1577795621241233521/1578330285223714846/3dgifmaker36952.gif"
 GIF_OFFLINE = "https://cdn.discordapp.com/attachments/1577795621241233521/1578330268249362543/3dgifmaker04266.gif"
 
@@ -22,18 +22,48 @@ class StatusView(discord.ui.View):
 
     @discord.ui.button(label="Codice?", style=discord.ButtonStyle.success, custom_id="btn_codice_emilia")
     async def codice(self, interaction: discord.Interaction, button: discord.ui.Button):
+        # 1. Manda il codice a chi ha premuto
         await interaction.response.send_message(
             f"🔑 **Ecco il tuo codice Emilia RP:**\n`{CODICE_SERVER}`",
             ephemeral=True
         )
 
+        # 2. Manda DM a TE per dirti chi l'ha chiesto
+        try:
+            owner = await bot.fetch_user(STAFF_USER_ID)
+            await owner.send(
+                f"🔑 **Qualcuno ha chiesto il codice!**\n"
+                f"Utente: {interaction.user.mention} (`{interaction.user.id}`)\n"
+                f"Nome: {interaction.user.name}\n"
+                f"Canale: #{interaction.channel.name}\n"
+                f"Server: {interaction.guild.name if interaction.guild else 'DM'}"
+            )
+        except Exception as e:
+            print(f"Non riesco a mandare DM per il codice: {e}")
+
     @discord.ui.button(label="Richiedi Staff", style=discord.ButtonStyle.danger, custom_id="btn_staff_emilia")
     async def staff(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await interaction.channel.send(f"<@&{STAFF_ROLE_ID}> 🚨 {interaction.user.mention} ha richiesto assistenza!")
-        await interaction.response.send_message(
-            "✅ Staff avvisato! Ti contatteranno a breve.",
-            ephemeral=True
-        )
+        # Manda DM a TE, non al ruolo
+        try:
+            owner = await bot.fetch_user(STAFF_USER_ID)
+            await owner.send(
+                f"🚨 **RICHIESTA STAFF - Emilia RP**\n"
+                f"Utente: {interaction.user.mention} (`{interaction.user.id}`)\n"
+                f"Nome: {interaction.user.name}\n"
+                f"Canale: #{interaction.channel.name} - {interaction.channel.jump_url}\n"
+                f"Server: {interaction.guild.name if interaction.guild else 'DM'}\n"
+                f"Clicca qui per scrivergli: <@{interaction.user.id}>"
+            )
+            await interaction.response.send_message(
+                "✅ Staff avvisato in DM! Ti contatteranno a breve.",
+                ephemeral=True
+            )
+        except Exception as e:
+            print(f"Errore DM staff: {e}")
+            await interaction.response.send_message(
+                "❌ Non riesco a contattare lo staff in DM. Riprova più tardi.",
+                ephemeral=True
+            )
 
 @bot.event
 async def on_ready():
